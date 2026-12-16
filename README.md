@@ -135,3 +135,5 @@ signature verification, and a cron that reconciles statuses. None of that is in 
 ---
 
 Built for the “WhatsApp Broadcast & State-District Analytics Platform” blueprint, v1.0 (16 Dec 2026).
+
+# evaara-whatsapp-broadcast
