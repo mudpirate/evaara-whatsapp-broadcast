@@ -1,11 +1,20 @@
-# WhatsApp Broadcast Platform
+# Evaara Technology · WhatsApp Broadcast Studio
 
-A state → district level broadcast dashboard for a B2B mobile-accessories business, built on the
-Meta WhatsApp Cloud API model described in the project blueprint. This repository is the **front
-end only**: every number, chart and status is demo data, and the dashboard is ready to be wired to
-the ingestion API, queue and webhook receiver you build later.
+A state → district level broadcast dashboard for **Evaara Technology**
+([evaara-tech.com](https://www.evaara-tech.com)) — a B2B seller of genuine
+Apple / Samsung / OPPO / Google chargers, cables, earphones and AppleCare+ —
+built on the Meta WhatsApp Cloud API model described in the project blueprint.
+This repository is the **front end only**: every number, chart and status is demo
+data, and the dashboard is ready to be wired to the ingestion API, queue and
+webhook receiver you build later.
 
-![Status](https://img.shields.io/badge/backend-not%20connected-b0751c) ![Stack](https://img.shields.io/badge/React%2019%20%2B%20TypeScript%20%2B%20Vite-0e7a5f)
+Branding, logo and product photography in `public/brand/` are © Evaara
+Technology and are used here to skin the console (blue `#046bd2` palette,
+"Evaara dealer network" hero, catalogue spotlight, product picker in the
+composer, and Settings brand card). WhatsApp green is kept only inside the
+message preview itself.
+
+![Status](https://img.shields.io/badge/backend-not%20connected-b0751c) ![Stack](https://img.shields.io/badge/React%2019%20%2B%20TypeScript%20%2B%20Vite-046bd2)
 
 ---
 

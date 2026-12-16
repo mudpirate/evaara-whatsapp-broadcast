@@ -13,7 +13,7 @@ import { Campaigns } from './pages/Campaigns';
 import { Analytics } from './pages/Analytics';
 import { Settings } from './pages/Settings';
 
-type ComposePreset = { state: string; districts: string[] } | null;
+type ComposePreset = { state: string; districts: string[]; productId?: string } | null;
 
 function Shell() {
   const { page, toast, chatOpen, setChatOpen, unreadTotal } = useStore();

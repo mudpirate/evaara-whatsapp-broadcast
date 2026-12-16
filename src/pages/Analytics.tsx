@@ -125,10 +125,10 @@ export function Analytics() {
             centerValue={num(stats.sent)}
             centerLabel="attempted"
             segments={[
-              { label: 'Replied', value: stats.replied, color: '#0c4f3f' },
-              { label: 'Read only', value: Math.max(stats.read - stats.replied, 0), color: '#1f9d78' },
-              { label: 'Delivered', value: Math.max(stats.delivered - stats.read, 0), color: '#8ac9ae' },
-              { label: 'Sent only', value: Math.max(stats.sent - stats.delivered - stats.failed, 0), color: '#d7e7df' },
+              { label: 'Replied', value: stats.replied, color: '#04467f' },
+              { label: 'Read only', value: Math.max(stats.read - stats.replied, 0), color: '#046bd2' },
+              { label: 'Delivered', value: Math.max(stats.delivered - stats.read, 0), color: '#6aa9ea' },
+              { label: 'Sent only', value: Math.max(stats.sent - stats.delivered - stats.failed, 0), color: '#d3e4f7' },
               { label: 'Failed', value: stats.failed, color: '#d98a7f' },
             ]}
           />

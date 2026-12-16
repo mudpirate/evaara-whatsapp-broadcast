@@ -7,12 +7,14 @@ import { Funnel, Donut, TrendChart } from '../components/charts';
 import { CampaignBadge } from '../components/StatusBadge';
 import { SEED_TREND } from '../data/mock';
 import { STATES } from '../data/regions';
+import { BRAND } from '../data/brand';
+import { CATALOG, SPOTLIGHT_IDS, productById } from '../data/catalog';
 import { computeStats } from '../lib/stats';
-import { formatDate, num, pct } from '../lib/format';
+import { formatDate, inr, num, pct } from '../lib/format';
 
 interface OverviewProps {
   onOpenDistricts: (state: string) => void;
-  onCompose: (preset: { state: string; districts: string[] } | null) => void;
+  onCompose: (preset: { state: string; districts: string[]; productId?: string } | null) => void;
   onUpload: () => void;
 }
 
@@ -45,6 +47,17 @@ export function Overview({ onOpenDistricts, onCompose, onUpload }: OverviewProps
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
     .slice(0, 4);
 
+  const spotlight = SPOTLIGHT_IDS.map((id) => CATALOG.find((product) => product.id === id)).filter(
+    (product): product is (typeof CATALOG)[number] => Boolean(product),
+  );
+
+  const promote = (productId: string) =>
+    onCompose({
+      state: scope.state !== 'all' ? scope.state : 'Maharashtra',
+      districts: scope.district !== 'all' ? [scope.district] : [],
+      productId,
+    });
+
   const funnelSteps = [
     { label: 'Attempted', value: stats.sent, pct: 1, tone: 'muted' },
     {
@@ -72,23 +85,39 @@ export function Overview({ onOpenDistricts, onCompose, onUpload }: OverviewProps
       <section className="hero">
         <div className="hero-text">
           <span className="hero-kicker">
-            <Icon name="sparkle" size={14} /> {scopeLabel}
+            <Icon name="sparkle" size={14} /> Evaara dealer network
           </span>
           <h2>{greeting}, Nom.</h2>
           <p>
-            {num(stats.optedIn)} opted-in shops across {scope.district === 'all' && scope.state !== 'all' ? 'your selected state' : 'your districts'}.
+            {num(stats.optedIn)} opted-in shops across{' '}
+            {scopeLabel === 'All states' ? 'Maharashtra, Goa and Karnataka' : scopeLabel}.
             {stats.notSeen > 0
               ? ` ${num(stats.notSeen)} delivered messages are still unread — a good pool for a gentle follow-up.`
               : ' Every delivered message has been opened. Time for the next drop.'}
           </p>
+          <div className="hero-badges">
+            <span className="hero-brand">{BRAND.tagline}</span>
+            <span className="hero-scope">
+              <Icon name="target" size={13} /> {scopeLabel}
+            </span>
+          </div>
         </div>
-        <div className="hero-actions">
-          <button className="btn btn-ghost" onClick={onUpload}>
-            <Icon name="upload" size={16} /> Upload Excel sheet
-          </button>
-          <button className="btn btn-primary" onClick={() => onCompose(null)}>
-            <Icon name="send" size={16} /> Create broadcast
-          </button>
+
+        <div className="hero-side">
+          <div className="hero-art" aria-hidden="true">
+            <span className="hero-art-glow" />
+            <img className="hero-art-main" src="/brand/oppo-80w.png" alt="" />
+            <img className="hero-art-side" src="/brand/r36s-console.png" alt="" />
+            <span className="hero-art-tag">Dealer catalogue · 2026</span>
+          </div>
+          <div className="hero-actions">
+            <button className="btn btn-ghost" onClick={onUpload}>
+              <Icon name="upload" size={16} /> Upload Excel sheet
+            </button>
+            <button className="btn btn-primary" onClick={() => onCompose(null)}>
+              <Icon name="send" size={16} /> Create broadcast
+            </button>
+          </div>
         </div>
       </section>
 
@@ -131,6 +160,41 @@ export function Overview({ onOpenDistricts, onCompose, onUpload }: OverviewProps
         />
       </div>
 
+      <div className="section-head">
+        <div>
+          <h2>Promote from the Evaara catalogue</h2>
+          <p>Genuine stock, dealer pricing and warranty-backed invoices — start a broadcast in one click.</p>
+        </div>
+        <a className="link-btn" href={BRAND.site} target="_blank" rel="noreferrer">
+          Browse store <Icon name="arrowUpRight" size={14} />
+        </a>
+      </div>
+
+      <div className="catalog-grid">
+        {spotlight.map((product) => (
+          <article className="catalog-card" key={product.id}>
+            <div className="catalog-img">
+              <img src={product.image} alt={product.name} loading="lazy" />
+              <span className="catalog-badge">{product.badge}</span>
+            </div>
+            <div className="catalog-meta">
+              <span className="catalog-cat">{product.category}</span>
+              <h3>{product.name}</h3>
+              <p>{product.blurb}</p>
+            </div>
+            <div className="catalog-foot">
+              <span className="catalog-price">
+                <strong>{inr(product.price)}</strong>
+                <em>dealer price</em>
+              </span>
+              <button className="btn btn-primary btn-sm" onClick={() => promote(product.id)}>
+                <Icon name="send" size={14} /> Promote
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+
       <div className="dash-grid">
         <Card
           className="span-7"
@@ -152,17 +216,17 @@ export function Overview({ onOpenDistricts, onCompose, onUpload }: OverviewProps
             centerValue={num(stats.sent)}
             centerLabel="attempted"
             segments={[
-              { label: 'Replied', value: stats.replied, color: '#0c4f3f' },
-              { label: 'Read only', value: Math.max(stats.read - stats.replied, 0), color: '#1f9d78' },
+              { label: 'Replied', value: stats.replied, color: '#04467f' },
+              { label: 'Read only', value: Math.max(stats.read - stats.replied, 0), color: '#046bd2' },
               {
                 label: 'Delivered',
                 value: Math.max(stats.delivered - stats.read, 0),
-                color: '#8ac9ae',
+                color: '#6aa9ea',
               },
               {
                 label: 'Sent only',
                 value: Math.max(stats.sent - stats.delivered - stats.failed, 0),
-                color: '#d7e7df',
+                color: '#d3e4f7',
               },
               { label: 'Failed', value: stats.failed, color: '#d98a7f' },
             ]}
@@ -303,9 +367,23 @@ export function Overview({ onOpenDistricts, onCompose, onUpload }: OverviewProps
               {recent.map((campaign) => (
                 <tr key={campaign.id}>
                   <td>
-                    <span className="cell-stack">
-                      <strong>{campaign.name}</strong>
-                      <span>{campaign.template}</span>
+                    <span className="cell-media">
+                      {productById(campaign.productId) ? (
+                        <img
+                          className="row-thumb"
+                          src={productById(campaign.productId)?.image}
+                          alt=""
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="row-thumb row-thumb-empty">
+                          <Icon name="megaphone" size={15} />
+                        </span>
+                      )}
+                      <span className="cell-stack">
+                        <strong>{campaign.name}</strong>
+                        <span>{campaign.template}</span>
+                      </span>
                     </span>
                   </td>
                   <td>

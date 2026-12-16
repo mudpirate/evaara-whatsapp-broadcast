@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useStore } from '../store';
 import { Card } from '../components/Card';
 import { Icon } from '../components/Icon';
+import { BRAND } from '../data/brand';
 import { num } from '../lib/format';
 
 interface Toggle {
@@ -17,7 +18,7 @@ export function Settings() {
   const [wabaId, setWabaId] = useState('1029 3847 5610 2938');
   const [phoneId, setPhoneId] = useState('8462 0193 7745 2201');
   const [token, setToken] = useState('EAAG••••••••••••••••••••••••');
-  const [verifyToken, setVerifyToken] = useState('shree-broadcast-verify');
+  const [verifyToken, setVerifyToken] = useState('evaara-broadcast-verify');
   const [dailyLimit, setDailyLimit] = useState('2000');
 
   const [toggles, setToggles] = useState<Toggle[]>([
@@ -58,6 +59,40 @@ export function Settings() {
 
   return (
     <div className="page settings-page">
+      <Card className="brand-card" padded={false}>
+        <div className="brand-hero">
+          <div className="brand-hero-media">
+            <img src={BRAND.logo} alt={BRAND.name} />
+          </div>
+          <div className="brand-hero-text">
+            <p className="eyebrow">Workspace owner</p>
+            <h2>{BRAND.name}</h2>
+            <p className="brand-tagline">{BRAND.tagline} {BRAND.stores}.</p>
+            <div className="brand-links">
+              <a href={BRAND.site} target="_blank" rel="noreferrer">
+                <Icon name="globe" size={14} /> {BRAND.siteLabel}
+              </a>
+              <a href={BRAND.supportLink} target="_blank" rel="noreferrer">
+                <Icon name="whatsapp" size={14} /> {BRAND.supportPhone}
+              </a>
+              <a href={BRAND.instagram} target="_blank" rel="noreferrer">
+                <Icon name="sparkle" size={14} /> Instagram
+              </a>
+              <a href={BRAND.facebook} target="_blank" rel="noreferrer">
+                <Icon name="users" size={14} /> Facebook
+              </a>
+            </div>
+          </div>
+          <div className="brand-hero-side">
+            <span className="tag">Retail · B2B</span>
+            <span className="tag tag-muted">Since 2025</span>
+            <a className="btn btn-ghost btn-sm" href={BRAND.whatsappChannel} target="_blank" rel="noreferrer">
+              <Icon name="whatsapp" size={15} /> Channel
+            </a>
+          </div>
+        </div>
+      </Card>
+
       <Card
         title="WhatsApp Cloud API"
         subtitle="Credentials stay server-side in production. This screen is a local mock."
@@ -92,11 +127,11 @@ export function Settings() {
           <label className="field span-2">
             <span>Webhook URL</span>
             <div className="input-row">
-              <input className="text-input mono" readOnly value="https://api.shreemobile.in/webhooks/whatsapp" />
+              <input className="text-input mono" readOnly value="https://api.evaara-tech.com/webhooks/whatsapp" />
               <button
                 className="btn btn-ghost"
                 onClick={() => {
-                  void navigator.clipboard?.writeText('https://api.shreemobile.in/webhooks/whatsapp');
+                  void navigator.clipboard?.writeText('https://api.evaara-tech.com/webhooks/whatsapp');
                   notify('Webhook URL copied');
                 }}
               >

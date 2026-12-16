@@ -49,6 +49,8 @@ export interface Campaign {
   failed: number;
   /** Total Meta spend including GST, in INR */
   cost: number;
+  /** Evaara catalogue SKU featured in the template header image */
+  productId?: string;
 }
 
 export interface Message {
@@ -89,4 +91,6 @@ export interface Template {
   footer: string;
   cta: string;
   variables: string[];
+  /** Default product shown in the WhatsApp header image */
+  productId?: string;
 }

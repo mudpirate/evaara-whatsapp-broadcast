@@ -44,6 +44,7 @@ export interface QueueInput {
   districts: string[];
   recipients: Contact[];
   schedule: 'now' | 'later';
+  productId?: string;
 }
 
 interface StoreValue {
@@ -193,6 +194,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       replied: 0,
       failed: 0,
       cost: sentNow ? input.recipients.length * COST_PER_MESSAGE : 0,
+      productId: input.productId,
     };
 
     setCampaigns((current) => [campaign, ...current]);

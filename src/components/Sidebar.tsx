@@ -1,6 +1,7 @@
 import { useStore } from '../store';
 import type { Page } from '../types';
 import { num } from '../lib/format';
+import { BRAND } from '../data/brand';
 import { Icon } from './Icon';
 
 interface NavItem {
@@ -40,15 +41,16 @@ export function Sidebar() {
 
   return (
     <aside className="sidebar">
-      <div className="brand">
-        <span className="brand-mark">
-          <Icon name="whatsapp" size={22} />
-        </span>
-        <div className="brand-text">
-          <strong>Broadcast Studio</strong>
-          <span>Meta Cloud API</span>
-        </div>
-      </div>
+      <a
+        className="brand"
+        href={BRAND.site}
+        target="_blank"
+        rel="noreferrer"
+        title={`${BRAND.name} — ${BRAND.siteLabel}`}
+      >
+        <img className="brand-logo" src={BRAND.logo} alt={BRAND.name} />
+        <span className="brand-console">{BRAND.console}</span>
+      </a>
 
       <nav className="nav">
         <p className="nav-section">Workspace</p>
@@ -61,7 +63,7 @@ export function Sidebar() {
         <div className="quality-card">
           <div className="quality-head">
             <span className="quality-dot" />
-            <span>Quality rating</span>
+            <span>Meta quality</span>
             <strong>Green</strong>
           </div>
           <p>Messaging limit · 2,000 / 24h</p>
@@ -70,11 +72,18 @@ export function Sidebar() {
           </div>
           <p className="quality-note">1,640 unique recipients used today</p>
         </div>
+
+        <a className="sidebar-site" href={BRAND.site} target="_blank" rel="noreferrer">
+          <Icon name="globe" size={14} />
+          {BRAND.siteLabel}
+          <Icon name="arrowUpRight" size={13} />
+        </a>
+
         <div className="account">
-          <span className="account-avatar">SM</span>
+          <span className="account-avatar">ET</span>
           <div>
-            <strong>Shree Mobile</strong>
-            <span>+91 90000 00000</span>
+            <strong>Evaara Technology</strong>
+            <span>{BRAND.supportPhone}</span>
           </div>
           <Icon name="dots" size={16} />
         </div>

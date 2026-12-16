@@ -32,8 +32,8 @@ export function TrendChart({ data }: TrendChartProps) {
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Broadcast trend">
         <defs>
           <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1f9d78" stopOpacity="0.26" />
-            <stop offset="100%" stopColor="#1f9d78" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#046bd2" stopOpacity="0.26" />
+            <stop offset="100%" stopColor="#046bd2" stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
@@ -44,7 +44,7 @@ export function TrendChart({ data }: TrendChartProps) {
               x2={width - pad.right}
               y1={y(value)}
               y2={y(value)}
-              stroke="#e7ece9"
+              stroke="#e6eef8"
               strokeDasharray={value === 0 ? '0' : '3 5'}
             />
             <text x={pad.left - 10} y={y(value) + 4} textAnchor="end" className="chart-axis">
@@ -54,11 +54,11 @@ export function TrendChart({ data }: TrendChartProps) {
         ))}
 
         <path d={area} fill="url(#trendFill)" />
-        <path d={line(data.map((point) => point.sent))} fill="none" stroke="#1f9d78" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d={line(data.map((point) => point.sent))} fill="none" stroke="#046bd2" strokeWidth="2.2" strokeLinejoin="round" />
         <path
           d={line(data.map((point) => point.read))}
           fill="none"
-          stroke="#0c4f3f"
+          stroke="#04467f"
           strokeWidth="2"
           strokeDasharray="5 4"
           strokeLinejoin="round"
@@ -66,7 +66,7 @@ export function TrendChart({ data }: TrendChartProps) {
 
         {data.map((point, index) => (
           <g key={point.date}>
-            <circle cx={x(index)} cy={y(point.sent)} r="3" fill="#1f9d78" stroke="#fff" strokeWidth="1.5">
+            <circle cx={x(index)} cy={y(point.sent)} r="3" fill="#046bd2" stroke="#fff" strokeWidth="1.5">
               <title>{`${formatShortDate(point.date)} · ${point.sent} sent`}</title>
             </circle>
             {index % 2 === 0 && (
@@ -149,7 +149,7 @@ export function Donut({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#eef2f0"
+            stroke="#eef3fa"
             strokeWidth={stroke}
           />
           <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
@@ -195,7 +195,7 @@ export function Donut({
   );
 }
 
-export function Sparkline({ values, color = '#1f9d78' }: { values: number[]; color?: string }) {
+export function Sparkline({ values, color = '#046bd2' }: { values: number[]; color?: string }) {
   const width = 96;
   const height = 34;
   const max = Math.max(1, ...values);

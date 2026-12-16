@@ -4,6 +4,8 @@ import { Modal } from './Modal';
 import { Icon } from './Icon';
 import { TEMPLATES } from '../data/mock';
 import { STATES, getState } from '../data/regions';
+import { CATALOG, productById } from '../data/catalog';
+import { BRAND } from '../data/brand';
 import { formatPhone, inr, num } from '../lib/format';
 
 const DAILY_LIMIT = 2000;
@@ -13,7 +15,7 @@ const GST = 1.18;
 
 interface ComposeModalProps {
   onClose: () => void;
-  preset?: { state: string; districts: string[] } | null;
+  preset?: { state: string; districts: string[]; productId?: string } | null;
 }
 
 export function ComposeModal({ onClose, preset }: ComposeModalProps) {
@@ -31,6 +33,9 @@ export function ComposeModal({ onClose, preset }: ComposeModalProps) {
   );
   const [districts, setDistricts] = useState<string[]>(initialDistricts);
   const [templateId, setTemplateId] = useState(TEMPLATES[0].id);
+  const [productId, setProductId] = useState(
+    preset?.productId ?? TEMPLATES[0].productId ?? CATALOG[0].id,
+  );
   const [campaignName, setCampaignName] = useState(
     `December wholesale · ${initialDistricts.length === 1 ? initialDistricts[0] : stateName}`,
   );
@@ -40,6 +45,7 @@ export function ComposeModal({ onClose, preset }: ComposeModalProps) {
 
   const stateInfo = getState(stateName);
   const template = TEMPLATES.find((item) => item.id === templateId) ?? TEMPLATES[0];
+  const product = productById(productId) ?? CATALOG[0];
 
   const inState = useMemo(
     () => contacts.filter((contact) => contact.state === stateName),
@@ -92,6 +98,7 @@ export function ComposeModal({ onClose, preset }: ComposeModalProps) {
       districts: districts.length ? districts : stateInfo?.districts ?? [],
       recipients: eligible,
       schedule,
+      productId,
     });
     notify(
       schedule === 'now'
@@ -255,7 +262,10 @@ export function ComposeModal({ onClose, preset }: ComposeModalProps) {
                     type="radio"
                     name="template"
                     checked={templateId === item.id}
-                    onChange={() => setTemplateId(item.id)}
+                    onChange={() => {
+                      setTemplateId(item.id);
+                      if (item.productId) setProductId(item.productId);
+                    }}
                   />
                   <span className="template-radio" />
                   <div>
@@ -266,6 +276,25 @@ export function ComposeModal({ onClose, preset }: ComposeModalProps) {
                   </div>
                   <span className="badge badge-green">Approved</span>
                 </label>
+              ))}
+            </div>
+
+            <p className="field-label">Header image · Evaara catalogue</p>
+            <div className="product-picker">
+              {CATALOG.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`product-option${item.id === productId ? ' selected' : ''}`}
+                  onClick={() => setProductId(item.id)}
+                  title={item.name}
+                >
+                  <span className="product-option-img">
+                    <img src={item.image} alt="" loading="lazy" />
+                  </span>
+                  <span className="product-option-name">{item.short}</span>
+                  <span className="product-option-price">{inr(item.price)}</span>
+                </button>
               ))}
             </div>
           </section>
@@ -318,9 +347,9 @@ export function ComposeModal({ onClose, preset }: ComposeModalProps) {
 
           <div className="wa-preview">
             <div className="wa-header-bar">
-              <span className="wa-avatar">SM</span>
+              <span className="wa-avatar">ET</span>
               <div>
-                <strong>Shree Mobile</strong>
+                <strong>{BRAND.name}</strong>
                 <span>Business account</span>
               </div>
               <Icon name="dots" size={16} />
@@ -328,8 +357,8 @@ export function ComposeModal({ onClose, preset }: ComposeModalProps) {
             <div className="wa-canvas">
               <div className="wa-bubble">
                 <div className="wa-image">
-                  <Icon name="sparkle" size={20} />
-                  <span>Product image · 1080×1080</span>
+                  <img src={product.image} alt={product.name} />
+                  <span className="wa-price">{inr(product.price)}</span>
                 </div>
                 <strong className="wa-bubble-header">{template.header}</strong>
                 <p>{template.body.replace('{{1}}', 'Rajesh')}</p>

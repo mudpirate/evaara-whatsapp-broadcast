@@ -109,8 +109,8 @@ const COST_PER_MESSAGE = 0.8631 * 1.18;
 export const SEED_CAMPAIGNS: Campaign[] = [
   {
     id: 'camp_1001',
-    name: 'December Wholesale Rate List',
-    template: 'Wholesale Rate List',
+    name: 'December Dealer Price List',
+    template: 'Wholesale Dealer Price List',
     state: 'Maharashtra',
     districts: ['Solapur', 'Pune', 'Ahmednagar', 'Kolhapur'],
     status: 'completed',
@@ -122,11 +122,12 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     replied: 52,
     failed: 28,
     cost: 412 * COST_PER_MESSAGE,
+    productId: 'oppo_80w',
   },
   {
     id: 'camp_1002',
-    name: 'TWS Earbuds – New Arrival',
-    template: 'New Arrival – TWS Earbuds',
+    name: 'R36S Console – New Arrival',
+    template: 'New Arrival – R36S Console',
     state: 'Maharashtra',
     districts: ['Mumbai Suburban', 'Mumbai City', 'Thane', 'Palghar'],
     status: 'completed',
@@ -138,6 +139,7 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     replied: 31,
     failed: 17,
     cost: 268 * COST_PER_MESSAGE,
+    productId: 'r36s_console',
   },
   {
     id: 'camp_1003',
@@ -157,8 +159,8 @@ export const SEED_CAMPAIGNS: Campaign[] = [
   },
   {
     id: 'camp_1004',
-    name: 'Bengaluru Stock Clearance',
-    template: 'Stock Clearance Offer',
+    name: 'Bengaluru Charger Bundle',
+    template: 'Charger & Cable Clearance',
     state: 'Karnataka',
     districts: ['Bengaluru Urban', 'Bengaluru Rural', 'Mysuru', 'Dharwad'],
     status: 'completed',
@@ -170,11 +172,12 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     replied: 63,
     failed: 35,
     cost: 540 * COST_PER_MESSAGE,
+    productId: 'google_45w',
   },
   {
     id: 'camp_1005',
     name: 'Nagpur & Wardha Follow-up',
-    template: 'Wholesale Rate List',
+    template: 'Wholesale Dealer Price List',
     state: 'Maharashtra',
     districts: ['Nagpur', 'Wardha'],
     status: 'scheduled',
@@ -186,6 +189,7 @@ export const SEED_CAMPAIGNS: Campaign[] = [
     replied: 0,
     failed: 0,
     cost: 0,
+    productId: 'oppo_cable',
   },
 ];
 
@@ -211,47 +215,63 @@ export const SEED_TREND: TrendPoint[] = (() => {
 export const TEMPLATES: Template[] = [
   {
     id: 'wholesale_rates',
-    name: 'Wholesale Rate List',
+    name: 'Wholesale Dealer Price List',
     category: 'Marketing',
-    header: 'Fresh wholesale rates · Mobile accessories',
+    header: 'Fresh dealer price list · Evaara',
     body:
-      'Hi {{1}}, this week’s wholesale rate list is ready. Minimum order 10 units, dispatch within 24 hours across Maharashtra. Reply PRICE for the full PDF. Reply STOP to opt out.',
-    footer: 'Shree Mobile Distributors',
-    cta: 'View rate list',
+      'Hi {{1}}, Evaara Technology’s latest dealer price list is live. Minimum 10 units, dispatch within 24 hours across Maharashtra, Goa and Karnataka, GST invoice in every box. Reply PRICE for the PDF. Reply STOP to opt out.',
+    footer: 'Evaara Technology · evaara-tech.com',
+    cta: 'View price list',
     variables: ['Shop name'],
+    productId: 'oppo_80w',
   },
   {
     id: 'new_arrival',
-    name: 'New Arrival – TWS Earbuds',
+    name: 'New Arrival – R36S Console',
     category: 'Marketing',
-    header: 'New arrival · TWS earbuds',
+    header: 'New arrival · R36S retro console',
     body:
-      'Hi {{1}}, our new TWS earbuds range just landed with 6-month warranty. Dealer price starts at ₹399/piece for a pack of 10. Reply ORDER to reserve stock. Reply STOP to opt out.',
-    footer: 'Shree Mobile Distributors',
+      'Hi {{1}}, the R36S retro handheld just landed at Evaara. 10,000+ preloaded titles, dual joysticks and a 1-year warranty. Dealer price ₹2,990 with a free 3-piece counter display. Reply ORDER to reserve stock. Reply STOP to opt out.',
+    footer: 'Evaara Technology · evaara-tech.com',
     cta: 'Reserve stock',
     variables: ['Shop name'],
+    productId: 'r36s_console',
   },
   {
     id: 'retailer_meet',
     name: 'Retailer Meet Invite',
     category: 'Marketing',
-    header: 'Retailer meet · Solapur',
+    header: 'Evaara retailer meet · Saturday',
     body:
-      'Hi {{1}}, you are invited to our retailer meet on Saturday at Hotel Pratham, Solapur. New product demos, festive schemes and on-spot booking discounts. Reply YES to confirm your seat. Reply STOP to opt out.',
-    footer: 'Shree Mobile Distributors',
+      'Hi {{1}}, you are invited to the Evaara retailer meet this Saturday at our Pune pickup store. Live charger demos, R36S gameplay and on-spot booking offers for the festive week. Reply YES to confirm your seat. Reply STOP to opt out.',
+    footer: 'Evaara Technology · evaara-tech.com',
     cta: 'Confirm seat',
     variables: ['Shop name'],
+    productId: 'r36s_console',
   },
   {
     id: 'stock_clearance',
-    name: 'Stock Clearance Offer',
+    name: 'Charger & Cable Clearance',
     category: 'Marketing',
-    header: 'Limited stock · clearance prices',
+    header: 'Clearance · chargers & cables',
     body:
-      'Hi {{1}}, clearance on 42 accessory SKUs — covers, chargers, cables and power banks. Flat 22% off on 50+ pieces till Friday. Reply STOCK for the list. Reply STOP to opt out.',
-    footer: 'Shree Mobile Distributors',
+      'Hi {{1}}, clearance on 42 charger, cable and case SKUs at Evaara. Flat 22% off on 50+ pieces till Friday, genuine stock with brand warranty and a proper invoice. Reply STOCK for the list. Reply STOP to opt out.',
+    footer: 'Evaara Technology · evaara-tech.com',
     cta: 'Get stock list',
     variables: ['Shop name'],
+    productId: 'oppo_cable',
+  },
+  {
+    id: 'applecare_uptake',
+    name: 'AppleCare+ Uptake Push',
+    category: 'Marketing',
+    header: 'AppleCare+ · theft & loss cover',
+    body:
+      'Hi {{1}}, add AppleCare+ with theft and loss cover to every iPhone 18 booking at Evaara — genuine parts, hassle-free claims and a ₹1,200 dealer commission per plan. Reply CARE for the plan sheet. Reply STOP to opt out.',
+    footer: 'Evaara Technology · evaara-tech.com',
+    cta: 'Share plan sheet',
+    variables: ['Shop name'],
+    productId: 'applecare',
   },
 ];
 
@@ -273,7 +293,7 @@ export const SEED_CONVERSATIONS: Conversation[] = [
         id: 'm1',
         direction: 'out',
         text:
-          'Hi Rajesh, this week’s wholesale rate list is ready. Minimum order 10 units, dispatch within 24 hours. Reply PRICE for the full PDF. Reply STOP to opt out.',
+          'Hi Rajesh, Evaara’s dealer price list is ready. Minimum order 10 units, dispatch within 24 hours. Reply PRICE for the full PDF. Reply STOP to opt out.',
         at: hoursAgo(5),
         status: 'read',
       },
@@ -286,14 +306,14 @@ export const SEED_CONVERSATIONS: Conversation[] = [
       {
         id: 'm3',
         direction: 'out',
-        text: 'Thanks! Sending the December PDF now. Power banks are ₹285 and TWS start at ₹399.',
+        text: 'Thanks! Sending the December PDF now. OPPO 80W is ₹1,299 and the R36S console is ₹2,990.',
         at: hoursAgo(4.4),
         status: 'read',
       },
       {
         id: 'm4',
         direction: 'in',
-        text: 'Need 50 power banks for Solapur. What is the best rate?',
+        text: 'Need 50 OPPO 80W adapters for Solapur. What is the best rate?',
         at: hoursAgo(0.5),
       },
       {
@@ -319,7 +339,7 @@ export const SEED_CONVERSATIONS: Conversation[] = [
         id: 'm1',
         direction: 'out',
         text:
-          'Hi Imran, our new TWS earbuds range just landed with a 6-month warranty. Dealer price starts at ₹399/piece for a pack of 10.',
+          'Hi Imran, the R36S retro console just landed at Evaara with a 1-year warranty. Dealer price ₹2,990 with a free counter display.',
         at: hoursAgo(26),
         status: 'read',
       },
@@ -516,7 +536,7 @@ export const SEED_CONVERSATIONS: Conversation[] = [
       {
         id: 'm1',
         direction: 'out',
-        text: 'Hi Pooja, our new TWS earbuds range just landed with a 6-month warranty.',
+        text: 'Hi Pooja, the R36S retro console just landed at Evaara with a 1-year warranty.',
         at: hoursAgo(56),
         status: 'delivered',
       },

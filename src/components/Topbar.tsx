@@ -1,5 +1,6 @@
 import { useStore } from '../store';
 import { STATES } from '../data/regions';
+import { BRAND } from '../data/brand';
 import { num } from '../lib/format';
 import { Icon } from './Icon';
 
@@ -51,6 +52,11 @@ export function Topbar({ onUpload, onCompose }: TopbarProps) {
           <p className="topbar-sub">{meta.sub}</p>
         </div>
         <div className="topbar-meta">
+          <a className="site-link" href={BRAND.site} target="_blank" rel="noreferrer">
+            <Icon name="globe" size={14} />
+            <span>{BRAND.siteLabel}</span>
+            <Icon name="arrowUpRight" size={13} />
+          </a>
           <span className="chip chip-green">
             <span className="pulse-dot" /> Quality Green
           </span>
@@ -62,8 +68,8 @@ export function Topbar({ onUpload, onCompose }: TopbarProps) {
             <Icon name="bell" size={18} />
             <span className="notify-dot" />
           </button>
-          <div className="avatar" title="Admin · Nom">
-            N
+          <div className="avatar" title="Evaara admin">
+            ET
           </div>
         </div>
       </header>

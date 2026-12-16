@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { CampaignBadge } from '../components/StatusBadge';
 import { Icon } from '../components/Icon';
+import { productById } from '../data/catalog';
 import { formatDate, inr, num, pct } from '../lib/format';
 import type { CampaignStatus } from '../types';
 
@@ -87,12 +88,19 @@ export function Campaigns({ onCompose }: CampaignsProps) {
       <div className="campaign-grid">
         {sorted.map((campaign) => {
           const progress = campaign.audience ? campaign.sent / campaign.audience : 0;
+          const product = productById(campaign.productId);
           return (
             <article className="campaign-card" key={campaign.id}>
               <header className="campaign-head">
-                <span className="campaign-icon">
-                  <Icon name="megaphone" size={18} />
-                </span>
+                {product ? (
+                  <span className="campaign-thumb">
+                    <img src={product.image} alt={product.name} loading="lazy" />
+                  </span>
+                ) : (
+                  <span className="campaign-icon">
+                    <Icon name="megaphone" size={18} />
+                  </span>
+                )}
                 <div className="campaign-id">
                   <h3>{campaign.name}</h3>
                   <p>{campaign.template} · {formatDate(campaign.createdAt)}</p>

@@ -224,7 +224,7 @@ export function ChatView({ mode }: ChatViewProps) {
               <textarea
                 rows={1}
                 value={draft}
-                placeholder="Reply as Shree Mobile…"
+                placeholder="Reply as Evaara support…"
                 onChange={(event) => setDraft(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === 'Enter' && !event.shiftKey) {
