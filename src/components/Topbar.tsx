@@ -42,7 +42,7 @@ export function Topbar({ onUpload, onCompose }: TopbarProps) {
   const showFilters = page !== 'settings' && page !== 'inbox';
 
   return (
-    <div className="topbar-wrap">
+    <>
       <header className="topbar">
         <div className="topbar-title">
           <p className="eyebrow">
@@ -130,6 +130,6 @@ export function Topbar({ onUpload, onCompose }: TopbarProps) {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }
